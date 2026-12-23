@@ -3,14 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#dcdde8">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Joyeux Noël</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap">
 <style>
-  html, body { margin: 0; height: 100%; background: #fff; }
-  body { display: flex; align-items: center; justify-content: center; }
-  img { max-width: 100vw; max-height: 100vh; max-height: 100dvh; object-fit: contain; display: block; }
+html,body{margin:0;height:100%;background:#dcdde8}
+main{position:fixed;inset:0;overflow:hidden;text-align:center;font-family:Jost,sans-serif}
+.fond{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.logo{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 1.5%);width:min(34vw,16vh)}
+p{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 3%);margin:0;line-height:1.3}
+b{display:block;color:#045a4f;font-size:min(10vw,5.6vh)}
+span{color:#121e4f;font-size:min(6vw,3.4vh)}
+#reel{height:1.3em;overflow:hidden;white-space:nowrap}
+#reel i{display:block;font-style:normal;will-change:transform}
+#reel em{display:block;height:1.3em;font-style:normal}
 </style>
 </head>
 <body>
-<img src="carteNoel.png" alt="Carte de Noël">
+<main>
+<img class="fond" src="fond.jpg" alt="Coffret de couverts Sabre Paris posé dans la neige">
+<img class="logo" src="logo.png" alt="Sabre Paris">
+<p><b id="reel" aria-label="SET COMPLET"><i>SET COMPLET</i></b><span>à personnaliser</span></p>
+</main>
+<script>
+(function () {
+  var mots = ['8 fourchettes ?', '8 couteaux', 'SET COMPLET'];
+  var reel = document.getElementById('reel'), bande = reel.firstElementChild;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var liste = [], stops = [], enCours = false;
+  // trois arrets successifs, avec plusieurs tours avant chacun
+  mots.forEach(function (mot, n) {
+    for (var t = 0; t < 4 + n * 2; t++) liste = liste.concat(mots);
+    liste = liste.concat(mots.slice(0, n + 1));
+    stops.push(liste.length - 1);
+  });
+  bande.innerHTML = liste.map(function (m) { return '<em>' + m + '</em>'; }).join('');
+  function aller(i, duree) {
+    bande.style.transition = duree ? 'transform ' + duree + 'ms cubic-bezier(.15,.75,.25,1.04)' : 'none';
+    bande.style.transform = 'translateY(' + (-i * 1.3) + 'em)';
+  }
+  function jouer() {
+    if (enCours) return;
+    enCours = true;
+    aller(0, 0);
+    setTimeout(function () { aller(stops[0], 1600); }, 600);
+    setTimeout(function () { aller(stops[1], 1600); }, 3400);
+    setTimeout(function () { aller(stops[2], 2400); }, 6200);
+    setTimeout(function () { enCours = false; }, 8700);
+  }
+  window.addEventListener('load', jouer);
+  document.addEventListener('click', jouer);
+})();
+</script>
 </body>
 </html>
