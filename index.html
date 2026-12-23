@@ -11,7 +11,12 @@
 <style>
 html,body{margin:0;height:100%;background:#dcdde8}
 main{position:fixed;inset:0;overflow:hidden;text-align:center;font-family:Jost,sans-serif}
-.fond{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.fond{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease-in-out}
+.fond.visible{opacity:1}
+/* voiles clairs pour garder le logo et le texte lisibles sur toutes les photos */
+.voile{position:absolute;left:0;right:0;pointer-events:none}
+.voile.haut{top:0;height:18%;background:linear-gradient(to bottom,rgba(255,255,255,.7),rgba(255,255,255,0))}
+.voile.bas{bottom:0;height:32%;background:linear-gradient(to top,rgba(255,255,255,.85) 35%,rgba(255,255,255,0))}
 .logo{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 1.5%);width:min(34vw,16vh)}
 p{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 3%);margin:0;line-height:1.3}
 b{display:block;color:#045a4f;font-size:min(8.4vw,5.6vh)}
@@ -40,11 +45,25 @@ p.gagne span{animation:apparait .8s .35s ease-out both}
 </head>
 <body>
 <main>
-<img class="fond" src="fond.jpg" alt="Coffret de couverts Sabre Paris posé dans la neige">
+<img class="fond visible" src="fond.jpg" alt="Coffret de couverts Sabre Paris posé dans la neige">
+<img class="fond" src="fond2.jpg" alt="Couteau et fourchette Sabre Paris écaille sur une assiette blanche">
+<img class="fond" src="fond3.jpg" alt="Couteau et fourchette Sabre Paris bleus sur une pile d'assiettes">
+<img class="fond" src="fond4.jpg" alt="Couteau et fourchette Sabre Paris orange sur une assiette jaune">
+<img class="fond" src="fond5.jpg" alt="Fourchette, cuillère et couteau Sabre Paris corne sur une nappe en lin">
+<div class="voile haut"></div><div class="voile bas"></div>
 <img class="logo" src="logo.png" alt="Sabre Paris">
 <p id="texte"><b id="reel" aria-label="SET COMPLET"><i><em><u>SET COMPLET</u></em></i></b><span>à personnaliser</span></p>
 </main>
 <script>
+// Diaporama du fond : fondu toutes les 3 secondes, en boucle
+(function () {
+  var fonds = document.querySelectorAll('.fond'), n = 0;
+  setInterval(function () {
+    fonds[n].classList.remove('visible');
+    n = (n + 1) % fonds.length;
+    fonds[n].classList.add('visible');
+  }, 3000);
+})();
 (function () {
   var mots = ['8 fourchettes ?', '8 couteaux ?', 'SET COMPLET'];
   var texte = document.getElementById('texte');
